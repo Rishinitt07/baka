@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For You — I'll Always Be There</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ambient canvas layers, always present -->
+<canvas id="sky-canvas"></canvas>
+<div id="sparkle-trail"></div>
+
+<!-- Audio (optional, starts after interaction) -->
+<audio id="bg-music" loop preload="none">
+  <source src="" type="audio/mpeg">
+</audio>
+<button id="music-toggle" aria-label="Toggle music">♪</button>
+
+<!-- ============ SCENE 0 — LANDING ============ -->
+<section id="landing" class="scene">
+  <div class="petals-layer" aria-hidden="true"></div>
+  <div class="moon"></div>
+  <div class="landing-content">
+    <p class="eyebrow">a small promise, for you</p>
+    <h1 class="glow-text">For You <span class="heart-mark">❤</span></h1>
+    <button id="enter-btn" class="ghost-btn">Click to enter my heart</button>
+  </div>
+</section>
+
+<!-- ============ SCENE 1 — GARDEN PATH INTRO ============ -->
+<section id="garden-intro" class="scene reveal-scene">
+  <div class="fireflies" aria-hidden="true"></div>
+  <div class="reveal-content">
+    <p class="script-line">the path begins here</p>
+    <h2 class="display-lg">Every step from now<br>is a promise.</h2>
+    <div class="scroll-hint"><span></span>scroll</div>
+  </div>
+</section>
+
+<!-- ============ PROMISE CARDS ============ -->
+<section id="promises" class="scene">
+  <h2 class="section-title reveal-up">Promises, Not Just Words</h2>
+  <div class="cards-track">
+
+    <article class="promise-card reveal-up">
+      <p class="card-lead">I may not always know the perfect words&hellip;</p>
+      <p class="card-main">But I promise you'll never face life alone.</p>
+    </article>
+
+    <article class="promise-card reveal-up">
+      <p class="card-lead">When you're happy,</p>
+      <p class="card-main">I'll celebrate with you.</p>
+    </article>
+
+    <article class="promise-card reveal-up">
+      <p class="card-lead">When you're sad,</p>
+      <p class="card-main">I'll stay beside you until your smile returns.</p>
+    </article>
+
+    <article class="promise-card reveal-up">
+      <p class="card-lead">When life becomes difficult,</p>
+      <p class="card-main">I'll become your strength.</p>
+    </article>
+
+    <article class="promise-card reveal-up">
+      <p class="card-lead">If everyone leaves,</p>
+      <p class="card-main">I'll still choose you.</p>
+    </article>
+
+    <article class="promise-card reveal-up">
+      <p class="card-lead">If the world becomes too loud,</p>
+      <p class="card-main">I'll become your peace.</p>
+    </article>
+
+    <article class="promise-card promise-card--final reveal-up">
+      <p class="card-main">I won't disappear.<br>I won't give up.<br>I won't stop choosing you.</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE MOMENTS ============ -->
+<section id="interactive" class="scene">
+  <h2 class="section-title reveal-up">Touch Something Small</h2>
+  <p class="section-sub reveal-up">A little magic, just for you.</p>
+  <div class="interactive-grid reveal-up">
+    <button class="interactive-tile" id="tile-heart" aria-label="Click for hearts">
+      <span class="tile-icon">❤</span>
+      <span class="tile-label">click the heart</span>
+    </button>
+    <button class="interactive-tile" id="tile-flower" aria-label="Click for a blooming flower">
+      <span class="tile-icon flower-icon">✿</span>
+      <span class="tile-label">click the flower</span>
+    </button>
+    <button class="interactive-tile" id="tile-butterfly" aria-label="Click to release butterflies">
+      <span class="tile-icon">🦋</span>
+      <span class="tile-label">let it fly</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ WHENEVER YOU NEED ME ============ -->
+<section id="need-me" class="scene">
+  <h2 class="section-title reveal-up">Whenever You Need Me</h2>
+  <p class="section-sub reveal-up">Tell me how you're feeling.</p>
+
+  <div class="mood-buttons reveal-up">
+    <button class="mood-btn" data-mood="bad-day">🌧 I'm having a bad day</button>
+    <button class="mood-btn" data-mood="lonely">😢 I feel lonely</button>
+    <button class="mood-btn" data-mood="scared">💔 I'm scared</button>
+    <button class="mood-btn" data-mood="happy">😊 I'm happy</button>
+    <button class="mood-btn" data-mood="miss-you">❤ I miss you</button>
+  </div>
+
+  <div class="mood-response glass-card" id="mood-response" aria-live="polite">
+    <p class="mood-response-text">Choose a feeling above — I'll meet you there.</p>
+  </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section id="timeline" class="scene">
+  <h2 class="section-title reveal-up">Every Chapter So Far</h2>
+  <div class="timeline-track">
+    <div class="timeline-line" aria-hidden="true"></div>
+
+    <div class="timeline-node reveal-left"><span class="node-dot"></span><p>The day we met</p></div>
+    <div class="timeline-node reveal-right"><span class="node-dot"></span><p>Every memory</p></div>
+    <div class="timeline-node reveal-left"><span class="node-dot"></span><p>Every laugh</p></div>
+    <div class="timeline-node reveal-right"><span class="node-dot"></span><p>Every fight</p></div>
+    <div class="timeline-node reveal-left"><span class="node-dot"></span><p>Every apology</p></div>
+    <div class="timeline-node reveal-right"><span class="node-dot"></span><p>Every hug</p></div>
+    <div class="timeline-node reveal-left"><span class="node-dot node-dot--gold"></span><p>Today</p></div>
+    <div class="timeline-node reveal-right timeline-node--forever"><span class="node-dot node-dot--gold"></span><p>Forever</p></div>
+  </div>
+</section>
+
+<!-- ============ CONSTELLATION — OUR STORY (signature moment) ============ -->
+<section id="constellation" class="scene">
+  <div class="constellation-stage">
+    <svg id="constellation-svg" viewBox="0 0 600 520" aria-hidden="true"></svg>
+    <div class="constellation-caption">
+      <p class="script-line reveal-up">find the shape</p>
+      <button id="our-story-btn" class="ghost-btn reveal-up">Our Story</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLOATING WISHES ============ -->
+<section id="wishes" class="scene">
+  <h2 class="section-title reveal-up">Floating Wishes</h2>
+  <div class="wishes-stage" id="wishes-stage" aria-hidden="true"></div>
+</section>
+
+<!-- ============ MY PROMISE ============ -->
+<section id="my-promise" class="scene scene--deep">
+  <div class="promise-glow" aria-hidden="true"></div>
+  <div class="my-promise-content">
+    <p class="promise-line reveal-up">I cannot promise that life will always be easy.</p>
+    <p class="promise-line reveal-up">I cannot promise we'll never argue.</p>
+    <p class="promise-line reveal-up">I cannot promise there won't be difficult days.</p>
+    <p class="promise-line promise-line--accent reveal-up">But I can promise this&hellip;</p>
+    <p class="promise-line reveal-up">I will never intentionally become the reason your heart feels alone.</p>
+
+    <div class="stay-list">
+      <p class="stay-line reveal-up">When you're tired, <span>I'll stay.</span></p>
+      <p class="stay-line reveal-up">When you're scared, <span>I'll stay.</span></p>
+      <p class="stay-line reveal-up">When you're overthinking, <span>I'll stay.</span></p>
+      <p class="stay-line reveal-up">When you're crying, <span>I'll stay.</span></p>
+      <p class="stay-line reveal-up">When you're smiling, <span>I'll stay.</span></p>
+    </div>
+
+    <p class="promise-line promise-line--final reveal-up">Even on the days you think you're difficult to love&hellip; I'll still choose you.</p>
+  </div>
+</section>
+
+<!-- ============ THE FOREVER BUTTON ============ -->
+<section id="forever" class="scene scene--deep">
+  <button id="forever-btn" class="forever-btn reveal-up">One Last Promise</button>
+</section>
+
+<!-- Fullscreen forever overlay, triggered by JS -->
+<div id="forever-overlay" class="forever-overlay">
+  <div class="overlay-stars" aria-hidden="true"></div>
+  <div class="overlay-heart" aria-hidden="true"></div>
+  <div class="overlay-text-stack">
+    <p class="overlay-line">I'll never stop choosing you.</p>
+    <p class="overlay-line">I'll always be here.</p>
+    <p class="overlay-line">No matter what tomorrow brings&hellip;</p>
+    <p class="overlay-line">You'll never have to face it alone.</p>
+  </div>
+  <button id="overlay-close" class="ghost-btn ghost-btn--light">close your eyes and breathe</button>
+</div>
+
+<!-- ============ ENDING — SUNRISE ============ -->
+<section id="ending" class="scene scene--sunrise">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="birds" aria-hidden="true"></div>
+  <div class="ending-content">
+    <p class="ending-line reveal-up">No matter where life takes us&hellip;</p>
+    <p class="ending-line reveal-up">If you ever look beside you&hellip;</p>
+    <p class="ending-line ending-line--accent reveal-up">You'll always find me.</p>
+    <div class="beating-heart reveal-up" aria-hidden="true">❤</div>
+    <p class="ending-final reveal-up">Forever &amp; Always ❤</p>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
